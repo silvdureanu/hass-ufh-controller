@@ -24,7 +24,7 @@ from .const import (
 )
 from .coordinator import UFHControllerDataUpdateCoordinator
 from .data import UFHControllerData
-from .device import get_controller_device_info
+from .device import device_info_kwargs, get_controller_device_info
 from .entity import get_controller_subentry_id
 
 if TYPE_CHECKING:
@@ -60,7 +60,7 @@ async def async_setup_entry(
     controller_device = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         config_subentry_id=get_controller_subentry_id(entry),
-        **get_controller_device_info(coordinator),
+        **device_info_kwargs(get_controller_device_info(coordinator)),
     )
 
     entry.runtime_data = UFHControllerData(

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.helpers.device_registry import DeviceInfo
 
@@ -39,3 +39,17 @@ def get_zone_device_info(
         model="Heating Zone",
         via_device_id=controller_device_id,
     )
+
+
+def device_info_kwargs(info: DeviceInfo) -> dict[str, Any]:
+    """
+    Turn device info into keyword arguments for the device registry.
+
+    Home Assistant 2026.12 deprecated unpacking DeviceInfo as a mapping
+    (``**info``) and added ``as_dict()``. Older versions are a TypedDict,
+    so fall back to ``dict()`` there.
+    """
+    as_dict = getattr(info, "as_dict", None)
+    if callable(as_dict):
+        return dict(as_dict())
+    return dict(info)
